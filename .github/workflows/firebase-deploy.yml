@@ -1,0 +1,21 @@
+# main 브랜치에 푸시하면 Firebase Hosting에 자동 배포한다.
+# 필요한 것: 저장소 Secrets에 FIREBASE_SERVICE_ACCOUNT (배포 계정 JSON 키)
+# 아래 projectId를 본인 Firebase 프로젝트 ID로 바꿀 것.
+name: Firebase 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: 여기에-프로젝트-ID
